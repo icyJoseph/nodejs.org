@@ -51,7 +51,9 @@ const OperatingSystemDropdown: FC<OperatingSystemDropdownProps> = () => {
   return (
     <Select<OperatingSystem>
       values={parsedOperatingSystems}
-      defaultValue={release.os !== 'LOADING' ? release.os : undefined}
+      defaultValue={
+        release.os !== 'LOADING' ? release.os : parsedOperatingSystems[0]?.value
+      }
       loading={release.os === 'LOADING'}
       placeholder={t('layouts.download.dropdown.unknown')}
       ariaLabel={t('layouts.download.dropdown.os')}

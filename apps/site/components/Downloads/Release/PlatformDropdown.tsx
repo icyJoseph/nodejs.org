@@ -59,7 +59,9 @@ const PlatformDropdown: FC = () => {
   return (
     <Select<Platform>
       values={parsedPlatforms}
-      defaultValue={release.platform !== '' ? release.platform : undefined}
+      defaultValue={
+        release.platform !== '' ? release.platform : parsedPlatforms[0]?.value
+      }
       loading={release.os === 'LOADING' || release.platform === ''}
       placeholder={t('layouts.download.dropdown.unknown')}
       ariaLabel={t('layouts.download.dropdown.installMethod')}

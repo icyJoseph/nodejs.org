@@ -75,7 +75,9 @@ const InstallationMethodDropdown: FC = () => {
   return (
     <Select<InstallationMethod | ''>
       values={grouppedMethods}
-      defaultValue={release.installMethod}
+      defaultValue={
+        release.installMethod || parsedInstallMethods[0]?.value || ''
+      }
       loading={release.os === 'LOADING' || release.installMethod === ''}
       ariaLabel={t('layouts.download.dropdown.platform')}
       onChange={platform => platform && release.setInstallMethod(platform)}
